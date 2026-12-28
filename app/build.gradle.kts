@@ -147,10 +147,6 @@ dependencies {
     kspAndroidTest(libs.hilt.android.compiler)
 }
 
-tasks.withType<Test>().configureEach {
-    finalizedBy("jacocoTestReport")
-}
-
 tasks.register<JacocoReport>("jacocoTestReport") {
     group = "Reporting"
     description = "Generates JaCoCo code coverage report for Debug unit tests."
@@ -177,7 +173,10 @@ tasks.register<JacocoReport>("jacocoTestReport") {
 
     classDirectories.setFrom(files(javaClasses, kotlinClasses))
     sourceDirectories.setFrom(files("src/main/java", "src/main/kotlin"))
-    executionData.setFrom(fileTree(layout.buildDirectory.asFile).include("**/jacoco/testDebugUnitTest.exec"))
+    executionData.setFrom(
+        fileTree(layout.buildDirectory.dir("outputs/unit_test_code_coverage")) { include("**/*.exec") },
+        fileTree(layout.buildDirectory.dir("jacoco")) { include("**/*.exec") }
+    )
 }
 
 tasks.register("jacocoTest") {
