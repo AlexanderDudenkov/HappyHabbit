@@ -9,12 +9,14 @@ import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.UiSelector
 import androidx.test.uiautomator.Until
+import com.dudencov.happyhabit.data.db.AppDatabase
 import com.dudencov.happyhabit.presentation.MainActivity
 import dagger.hilt.android.testing.HiltAndroidRule
+import javax.inject.Inject
 import org.junit.Before
 import org.junit.Rule
 
-internal abstract class BaseTest {
+abstract class BaseTest {
 
     @get:Rule(order = 0)
     val hiltRule = HiltAndroidRule(this)
@@ -29,9 +31,13 @@ internal abstract class BaseTest {
     @get:Rule(order = 2)
     val composeTestRule = createAndroidComposeRule<MainActivity>()
 
+    @Inject
+    lateinit var database: AppDatabase
+
     @Before
     fun init() {
         hiltRule.inject()
+        database.clearAllTables()
         dismissNotificationDialogIfPresent()
         composeTestRule.waitForIdle()
     }

@@ -33,7 +33,7 @@ import org.junit.runner.RunWith
 @OptIn(ExperimentalTestApi::class)
 @HiltAndroidTest
 @RunWith(AndroidJUnit4::class)
-internal class HomeScreenTest : BaseTest() {
+class HomeScreenTest : BaseTest() {
 
     @Test
     fun testNotificationPermissionIsGranted() {
@@ -156,10 +156,10 @@ internal class HomeScreenTest : BaseTest() {
                 this,
                 R.string.habit_dialog_edit_habit_title
             )
-            onNodeWithTag(DialogTestTags.TEXT_FIELD.tag).assertTextEquals("1").performTextInput("1")
-            onNodeWithTag(DialogTestTags.TEXT_FIELD.tag).assertTextEquals("11")
+            onNodeWithTag(DialogTestTags.TEXT_FIELD.tag).assertTextEquals("111").performTextInput("1")
+            onNodeWithTag(DialogTestTags.TEXT_FIELD.tag).assertTextEquals("1111")
             onNodeWithTag(DialogTestTags.BTN_CANCEL.tag).performClick()
-            onNodeWithTag(HomeTestTags.LIST_ITEM.tag).assertTextEquals("1")
+            onNodeWithTag(HomeTestTags.LIST_ITEM.tag).assertTextEquals("111")
         }
     }
 
@@ -172,10 +172,10 @@ internal class HomeScreenTest : BaseTest() {
                 this,
                 R.string.habit_dialog_create_habit_title
             )
-            onNodeWithTag(DialogTestTags.TEXT_FIELD.tag).performTextInput("1")
+            onNodeWithTag(DialogTestTags.TEXT_FIELD.tag).performTextInput("111")
             onNodeWithTag(DialogTestTags.BTN_SAVE.tag).performClick()
-            waitUntilAtLeastOneExists(hasText("1"), 10000)
-            onNodeWithTag(HomeTestTags.LIST_ITEM.tag).assertTextEquals("1")
+            waitUntilAtLeastOneExists(hasTestTag(HomeTestTags.LIST_ITEM.tag) and hasText("111"), 10000)
+            onNodeWithTag(HomeTestTags.LIST_ITEM.tag).assertTextEquals("111")
             onNodeWithTag(HomeTestTags.LIST_BTN_MENU.tag).performClick()
             composeTestRule.waitForIdle()
             onNodeWithTag(HomeTestTags.LIST_DROPDOWN_MENU.tag).assertIsDisplayed()
@@ -191,12 +191,12 @@ internal class HomeScreenTest : BaseTest() {
                 this,
                 R.string.habit_dialog_edit_habit_title
             )
-            onNodeWithTag(DialogTestTags.TEXT_FIELD.tag).assertTextEquals("1").performTextInput("1")
-            onNodeWithTag(DialogTestTags.TEXT_FIELD.tag).assertTextEquals("11")
+            onNodeWithTag(DialogTestTags.TEXT_FIELD.tag).assertTextEquals("111").performTextInput("1")
+            onNodeWithTag(DialogTestTags.TEXT_FIELD.tag).assertTextEquals("1111")
 
-            activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
-            waitForIdle()
-            onNodeWithTag(HomeTestTags.LIST_ITEM.tag).assertTextEquals("1")
+            androidx.test.espresso.Espresso.pressBack()
+            waitUntilAtLeastOneExists(hasTestTag(HomeTestTags.LIST_ITEM.tag) and hasText("111"), 10000)
+            onNodeWithTag(HomeTestTags.LIST_ITEM.tag).assertTextEquals("111")
         }
     }
 
@@ -213,10 +213,10 @@ internal class HomeScreenTest : BaseTest() {
             )
             onNodeWithTag(DialogTestTags.BTN_SAVE.tag).assertIsNotEnabled()
             onNodeWithTag(DialogTestTags.BTN_CANCEL.tag).assertIsEnabled()
-            onNodeWithTag(DialogTestTags.TEXT_FIELD.tag).performTextInput("1")
+            onNodeWithTag(DialogTestTags.TEXT_FIELD.tag).performTextInput("111")
             onNodeWithTag(DialogTestTags.BTN_SAVE.tag).assertIsEnabled().performClick()
-            waitUntilAtLeastOneExists(hasText("1"), 10000)
-            onNodeWithTag(HomeTestTags.LIST_ITEM.tag).assertTextEquals("1")
+            waitUntilAtLeastOneExists(hasTestTag(HomeTestTags.LIST_ITEM.tag) and hasText("111"), 10000)
+            onNodeWithTag(HomeTestTags.LIST_ITEM.tag).assertTextEquals("111")
 
             //editing #1
             onNodeWithTag(HomeTestTags.LIST_BTN_MENU.tag).performClick()
@@ -239,26 +239,27 @@ internal class HomeScreenTest : BaseTest() {
             )
             onNodeWithTag(DialogTestTags.BTN_SAVE.tag).assertIsNotEnabled()
             onNodeWithTag(DialogTestTags.BTN_CANCEL.tag).assertIsEnabled()
-            onNodeWithTag(DialogTestTags.TEXT_FIELD.tag).assertTextEquals("1").performTextInput("1")
-            onNodeWithTag(DialogTestTags.TEXT_FIELD.tag).assertTextEquals("11")
+            onNodeWithTag(DialogTestTags.TEXT_FIELD.tag).assertTextEquals("111").performTextInput("1")
+            onNodeWithTag(DialogTestTags.TEXT_FIELD.tag).assertTextEquals("1111")
             onNodeWithTag(DialogTestTags.BTN_SAVE.tag).assertIsEnabled()
             onNodeWithTag(DialogTestTags.BTN_CANCEL.tag).assertIsEnabled()
-            onNodeWithTag(DialogTestTags.TEXT_FIELD.tag).performTextReplacement("1")
+            onNodeWithTag(DialogTestTags.TEXT_FIELD.tag).performTextReplacement("111")
             onNodeWithTag(DialogTestTags.BTN_SAVE.tag).assertIsNotEnabled()
             onNodeWithTag(DialogTestTags.BTN_CANCEL.tag).assertIsEnabled()
             onNodeWithTag(DialogTestTags.TEXT_FIELD.tag).performTextInput("1")
+            waitForIdle()
             onNodeWithTag(DialogTestTags.BTN_SAVE.tag).performClick()
 
             //editing #2
             onNodeWithTag(HomeTestTags.LIST_BTN_MENU.tag).performClick()
             composeTestRule.waitForIdle()
             onNodeWithTag(HomeTestTags.LIST_DROPDOWN_MENU_EDIT_ITEM.tag).performClick()
-            onNodeWithTag(DialogTestTags.TEXT_FIELD.tag).assertTextEquals("11")
+            onNodeWithTag(DialogTestTags.TEXT_FIELD.tag).assertTextEquals("1111")
                 .performTextInput("1")
-            onNodeWithTag(DialogTestTags.TEXT_FIELD.tag).assertTextEquals("111")
+            onNodeWithTag(DialogTestTags.TEXT_FIELD.tag).assertTextEquals("11111")
             onNodeWithTag(DialogTestTags.BTN_SAVE.tag).performClick()
-            waitUntilAtLeastOneExists(hasText("111"), 5000)
-            onNodeWithTag(HomeTestTags.LIST_ITEM.tag).assertTextEquals("111")
+            waitUntilAtLeastOneExists(hasText("11111"), 5000)
+            onNodeWithTag(HomeTestTags.LIST_ITEM.tag).assertTextEquals("11111")
         }
     }
 
@@ -270,10 +271,10 @@ internal class HomeScreenTest : BaseTest() {
                 this,
                 R.string.habit_dialog_create_habit_title
             )
-            onNodeWithTag(DialogTestTags.TEXT_FIELD.tag).performTextInput("1")
+            onNodeWithTag(DialogTestTags.TEXT_FIELD.tag).performTextInput("111")
             onNodeWithTag(DialogTestTags.BTN_SAVE.tag).performClick()
-            waitForIdle()
-            onNodeWithTag(HomeTestTags.LIST_ITEM.tag).assertTextEquals("1")
+            waitUntilAtLeastOneExists(hasTestTag(HomeTestTags.LIST_ITEM.tag) and hasText("111"), 10000)
+            onNodeWithTag(HomeTestTags.LIST_ITEM.tag).assertTextEquals("111")
             onNodeWithTag(HomeTestTags.LIST_BTN_MENU.tag).performClick()
             composeTestRule.waitForIdle()
             onNodeWithTag(HomeTestTags.LIST_DROPDOWN_MENU_EDIT_ITEM.tag).assertTextEquals(
@@ -285,6 +286,8 @@ internal class HomeScreenTest : BaseTest() {
                 this,
                 R.string.context_menu_delete_title
             ).performClick()
+            onNode(hasText(composeTestRule.activity.getString(R.string.delete_confirmation_dialog_confirm))).performClick()
+            waitForIdle()
             onNodeWithTag(HomeTestTags.LIST_ITEM.tag).assertDoesNotExist()
         }
     }

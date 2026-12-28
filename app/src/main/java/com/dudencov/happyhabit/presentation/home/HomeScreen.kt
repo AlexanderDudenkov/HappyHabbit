@@ -30,7 +30,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -169,8 +168,6 @@ private fun HabitItemMenu(
     onIntent: (HomeIntent) -> Unit,
     item: HabitItemUi,
 ) {
-    val context = LocalContext.current
-
     Box(
         modifier = Modifier
             .wrapContentSize(Alignment.TopEnd)
@@ -187,7 +184,7 @@ private fun HabitItemMenu(
             }) {
             Icon(
                 imageVector = Icons.Default.MoreVert,
-                contentDescription = context.getString(R.string.context_menu_content_desc)
+                contentDescription = stringResource(R.string.context_menu_content_desc)
             )
         }
 
@@ -199,14 +196,14 @@ private fun HabitItemMenu(
                 .testTag(LIST_DROPDOWN_MENU.tag)
         ) {
             DropdownMenuItem(
-                text = { Text(context.getString(R.string.context_menu_edit_title)) },
+                text = { Text(stringResource(R.string.context_menu_edit_title)) },
                 onClick = {
                     onIntent(HomeIntent.OnHabitEditClicked(item.habit.id))
                 },
                 modifier = Modifier.testTag(LIST_DROPDOWN_MENU_EDIT_ITEM.tag),
             )
             DropdownMenuItem(
-                text = { Text(context.getString(R.string.context_menu_delete_title)) },
+                text = { Text(stringResource(R.string.context_menu_delete_title)) },
                 onClick = {
                     onIntent(HomeIntent.OnHabitDeleteClicked(item.habit.id))
                 },
@@ -218,11 +215,9 @@ private fun HabitItemMenu(
 
 @Composable
 private fun BoxScope.EmptyState(state: HomeState) {
-    val context = LocalContext.current
-
     if (state.isEmptyStateVisible) {
         Text(
-            text = context.getString(R.string.home_empty_state_title),
+            text = stringResource(R.string.home_empty_state_title),
             modifier = Modifier.Companion
                 .align(alignment = Alignment.Center)
                 .testTag(HomeTestTags.EMPTY_STATE.tag)

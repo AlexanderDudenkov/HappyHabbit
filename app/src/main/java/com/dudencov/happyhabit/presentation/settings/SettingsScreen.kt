@@ -21,7 +21,6 @@ import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.dudencov.happyhabit.R
@@ -61,8 +60,6 @@ private fun TopBar(
     scrollBehavior: TopAppBarScrollBehavior,
     onIntent: (SettingsIntent) -> Unit
 ) {
-    val context = LocalContext.current
-
     Surface(
         shadowElevation = 8.dp,
         tonalElevation = 8.dp,
@@ -70,7 +67,7 @@ private fun TopBar(
     ) {
         TopAppBar(
             scrollBehavior = scrollBehavior,
-            title = { Text(text = context.getString(R.string.settings_title)) },
+            title = { Text(text = stringResource(R.string.settings_title)) },
             navigationIcon = {
                 IconButton(onClick = { onIntent(SettingsIntent.OnNavigateBack) }) {
                     Icon(

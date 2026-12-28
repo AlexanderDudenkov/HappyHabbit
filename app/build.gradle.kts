@@ -27,9 +27,9 @@ configure<ApplicationExtension> {
     defaultConfig {
         applicationId = "com.dudencov.happyhabit"
         minSdk = 26
-        targetSdk = 35
-        versionCode = 4
-        versionName = "1.0.0-beta4"
+        targetSdk = 36
+        versionCode = 5
+        versionName = "1.0.0-beta5"
 
         testInstrumentationRunner = "com.dudencov.happyhabit.HiltTestRunner"
         vectorDrawables { useSupportLibrary = true }
