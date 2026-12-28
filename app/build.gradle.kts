@@ -16,7 +16,7 @@ val keystoreProperties = Properties().apply {
     if (keystorePropertiesFile.exists()) {
         load(FileInputStream(keystorePropertiesFile))
     } else {
-        throw GradleException("Keystore properties file not found at ${keystorePropertiesFile.absolutePath}")
+        println("⚠️ Warning: Keystore properties file not found at ${keystorePropertiesFile.absolutePath}")
     }
 }
 
@@ -36,12 +36,20 @@ configure<ApplicationExtension> {
     }
     signingConfigs {
         create("release") {
-            keyAlias = keystoreProperties.getProperty("keyAlias")
-            keyPassword = keystoreProperties.getProperty("keyPassword")
             val rawStoreFilePath = keystoreProperties.getProperty("storeFile")
-            val storeFilePath = rawStoreFilePath.replace("\"", "")
-            storeFile = File(storeFilePath)
-            storePassword = keystoreProperties.getProperty("storePassword")
+            if (!rawStoreFilePath.isNullOrEmpty()) {
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+                val storeFilePath = rawStoreFilePath.replace("\"", "")
+                val file = File(storeFilePath)
+                storeFile = if (file.isAbsolute) {
+                    file
+                } else {
+                    val rootFile = rootProject.file(storeFilePath)
+                    if (rootFile.exists()) rootFile else rootProject.file("keystore/$storeFilePath")
+                }
+                storePassword = keystoreProperties.getProperty("storePassword")
+            }
         }
     }
     buildTypes {

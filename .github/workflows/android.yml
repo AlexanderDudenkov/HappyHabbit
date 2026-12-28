@@ -27,14 +27,15 @@ jobs:
 
     - name: Create keystore.properties
       run: |
-        echo "storeFile=keystore.jks" > keystore.properties
-        echo "storePassword=${{ secrets.KEYSTORE_PASSWORD }}" >> keystore.properties
-        echo "keyAlias=${{ secrets.KEY_ALIAS }}" >> keystore.properties
-        echo "keyPassword=${{ secrets.KEY_PASSWORD }}" >> keystore.properties
+        mkdir -p keystore
+        echo "storeFile=keystore/keystore.jks" > keystore/keystore.properties
+        echo "storePassword=${{ secrets.KEYSTORE_PASSWORD }}" >> keystore/keystore.properties
+        echo "keyAlias=${{ secrets.KEY_ALIAS }}" >> keystore/keystore.properties
+        echo "keyPassword=${{ secrets.KEY_PASSWORD }}" >> keystore/keystore.properties
         
     - name: Decode and save keystore file
       run: |
-        echo "${{ secrets.KEYSTORE_FILE }}" | base64 --decode > app/keystore.jks
+        echo "${{ secrets.KEYSTORE_FILE }}" | base64 --decode > keystore/keystore.jks
 
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
